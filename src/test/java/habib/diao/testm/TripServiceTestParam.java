@@ -2,7 +2,6 @@ package habib.diao.testm;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -17,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @ExtendWith(MockitoExtension.class)
-class MotoTripParameterizedTest {
+class TripServiceTestParam {
 
     @Mock
     private TripRepository tripRepo;
@@ -31,7 +30,7 @@ class MotoTripParameterizedTest {
     // ==========================================
     // TECHNIQUE 1 : @ValueSource (Une seule variable)
     // ==========================================
-    @ParameterizedTest(name = "La capacité {0} doit être rejetée")
+    @org.junit.jupiter.params.ParameterizedTest(name = "La capacité {0} doit être rejetée")
     @ValueSource(ints = {0, -1, -10, -999}) // JUnit va lancer ce test 4 fois !
     @DisplayName("Doit refuser la création avec une capacité invalide")
     void shouldRejectCreateTripWithInvalidCapacities(int invalidCapacity) {
@@ -45,7 +44,7 @@ class MotoTripParameterizedTest {
     // ==========================================
     // TECHNIQUE 2 : @CsvSource (Plusieurs variables)
     // ==========================================
-    @ParameterizedTest(name = "Un utilisateur Premium={0} a un droit d'accès={1}")
+    @org.junit.jupiter.params.ParameterizedTest(name = "Un utilisateur Premium={0} a un droit d'accès={1}")
     @CsvSource({
             "true, true",   // isPremium = true  -> expected = true
             "false, false"  // isPremium = false -> expected = false
@@ -70,7 +69,7 @@ class MotoTripParameterizedTest {
     }
 
     // 2. On lie notre test à cette méthode
-    @ParameterizedTest(name = "Ajout de {1} points à {0} -> Total: {2}")
+    @org.junit.jupiter.params.ParameterizedTest(name = "Ajout de {1} points à {0} -> Total: {2}")
     @MethodSource("provideUsersForPointsTest")
     @DisplayName("Vérifie le calcul des points avec des objets complets")
     void shouldAddPointsCorrectly(User user, int pointsToAdd, int expectedTotal) {
